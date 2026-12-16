@@ -3,7 +3,7 @@
   "readings": { "_note": "漫才だけで使う読み替え（字幕は変わらない）。ふつうの読み間違いは、BlackFairyTales の tools/config.json の readings.ja（共通のリスト）に足す。「じゃーーん」（伸ばし棒 2 本だと Chirp が 8 秒も伸ばす）と「ワッーーツ」（書いたとおりだと 0.31 秒で切れる）も共通のリストに移した" },
   "combo_alias": { "_note": "特別版（4 人）は衣装・舞台ごとに combo の名前が違う（部品は build/art/sprites/<名前>/）。声は xmas の設定を使う", "shogatsu": "xmas" },
   "join_gap": 0.08,
-  "tsukkomi_note": "叩くツッコミ（台本の B!）は、コンビの tsukkomi の設定で、頭に prefix を別の音声として足し、その最初の head_sec 秒を head_db、セリフの最後の tail_sec 秒（語尾）を tail_db 大きくする。前のセリフの語尾に overlap 秒かぶせる",
+  "tsukkomi_note": "叩くツッコミ（台本の B!）は、コンビの tsukkomi の設定で、頭に prefix を別の音声として足し、その最初の head_sec 秒を head_db、セリフの最後の tail_sec 秒（語尾）を tail_db 大きくする。前のセリフの語尾に overlap 秒かぶせる。word_db は決まり文句（prefix の「ワーツ」「えぐー」）全体を上げる dB（2026-12-16 利用者「ツッコミのワーツ、ギャルの定番のワードの音量を若干上げたい」。割れ止め（-1dB）で抑えられるので、10dB 上げて聞こえる大きさは +1.5〜2dB ほど）。※ tail_db は emphasize の終わりの指定（-0.0）が 0 秒と読まれ、これまで効いていない",
   "default_gap": 0.15,
   "reply_overlap": 0.1,
   "_reply_note": "ボケ（A）の次のツッコミ（B）の行は、台本で間を書いていなければ reply_overlap 秒だけ前の語尾にかぶせる。ボケの行はかぶせない（間を大事にする）",
@@ -13,14 +13,14 @@
              "prompt": "漫才のボケ。とぼけたことを淡々と、ゆっくりめに言う30代の男性。標準語で" },
       "B": { "voice": "ja-JP-Chirp3-HD-Puck", "speed": 1.18, "pitch": 1.0, "gain_db": 2.5, "gemini_voice": "Puck",
              "prompt": "漫才のツッコミ。ハキハキと歯切れよく、勢いのある30代の男性。標準語で、ツッコミは強く鋭く" },
-      "tsukkomi": { "prefix": "ワッーーツ！", "head_sec": 0.3, "head_db": 7, "tail_sec": 0.35, "tail_db": 7, "overlap": 0.15 }
+      "tsukkomi": { "prefix": "ワッーーツ！", "word_db": 10, "head_sec": 0.3, "head_db": 7, "tail_sec": 0.35, "tail_db": 7, "overlap": 0.15 }
     },
     "female": {
       "A": { "voice": "ja-JP-Chirp3-HD-Gacrux", "speed": 1.0, "pitch": 1.0, "gain_db": 0.5, "gemini_voice": "Gacrux",
              "prompt": "漫才のボケ。低めの落ち着いた声で、とぼけたことを淡々と、ゆっくりめに言う30代の女性。標準語で" },
       "B": { "voice": "ja-JP-Chirp3-HD-Autonoe", "speed": 1.18, "pitch": 1.05, "gain_db": 2.5, "gemini_voice": "Autonoe",
              "prompt": "漫才のツッコミ。高めの声で、ハキハキと歯切れよく勢いのある30代の女性。標準語で、ツッコミは強く鋭く" },
-      "tsukkomi": { "prefix": "えぐーー！", "head_sec": 0.3, "head_db": 4, "tail_sec": 0.35, "tail_db": 4, "overlap": 0.15 }
+      "tsukkomi": { "prefix": "えぐーー！", "word_db": 10, "head_sec": 0.3, "head_db": 4, "tail_sec": 0.35, "tail_db": 4, "overlap": 0.15 }
     },
     "xmas": {
       "_note": "クリスマスの特別版（4 人）。A・B＝男のコンビ、C・D＝女のコンビ。叩くツッコミは B が A を、D が C を叩く（台本の B! / D!）",
@@ -29,8 +29,8 @@
       "C": { "voice": "ja-JP-Chirp3-HD-Gacrux", "speed": 1.0, "pitch": 1.0, "gain_db": 0.5 },
       "D": { "voice": "ja-JP-Chirp3-HD-Autonoe", "speed": 1.18, "pitch": 1.05, "gain_db": 2.5 },
       "tsukkomi": {
-        "B": { "prefix": "ワッーーツ！", "head_sec": 0.3, "head_db": 7, "tail_sec": 0.35, "tail_db": 7, "overlap": 0.15 },
-        "D": { "prefix": "えぐーー！", "head_sec": 0.3, "head_db": 4, "tail_sec": 0.35, "tail_db": 4, "overlap": 0.15 }
+        "B": { "prefix": "ワッーーツ！", "word_db": 10, "head_sec": 0.3, "head_db": 7, "tail_sec": 0.35, "tail_db": 7, "overlap": 0.15 },
+        "D": { "prefix": "えぐーー！", "word_db": 10, "head_sec": 0.3, "head_db": 4, "tail_sec": 0.35, "tail_db": 4, "overlap": 0.15 }
       }
     }
   },

@@ -309,15 +309,12 @@ def emphasize(path, start, end, db):
     t = np.arange(len(x)) / RATE
     ramp = 0.04
     weight = np.clip(np.minimum((t - a) / ramp + 1, (b - t) / ramp + 1), 0, 1)
-    x = x * (1 + (10 ** (db / 20) - 1) * weight)
-    tmp = path.with_suffix(".emph.wav")
-    with wave.open(str(tmp), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(RATE)
-        w.writeframes(x.clip(-32768, 32767).astype("<i2").tobytes())
-    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(tmp), "-af", "alimiter=limit=0.89:level=disabled",
-                    "-ar", str(RATE), "-sample_fmt", "s16", str(path)], check=True)
+    x = x * (1 + (10 ** (db / 20) - 1) * weight) / 32768
+    # 小数のまま割れ止めに渡す（16 bit に戻してからだと、上げたぶんが先に切れて音が割れる）
+    tmp = path.with_suffix(".emph.f32")
+    tmp.write_bytes(x.astype("<f4").tobytes())
+    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", str(tmp),
+                    "-af", "alimiter=limit=0.89:level=disabled", "-ar", str(RATE), "-sample_fmt", "s16", str(path)], check=True)
     tmp.unlink()
 
 
@@ -387,6 +384,8 @@ def main():
                 seg =seg_dir / f"{i:02d}_{speaker}_{j}.wav"
                 process(synth_raw(text, s, args.backend), seg, s, args.backend)
                 if hit and j == 0:
+                    if tk.get("word_db"):   # 決まり文句（ワーツ・えぐー）は語の終わりまで上げる
+                        emphasize(seg, 0, 99.0, tk["word_db"])
                     emphasize(seg, 0, tk["head_sec"], tk["head_db"])
                 if hit and j == len(segs) - 1:
                     emphasize(seg, -tk["tail_sec"], -0.0, tk["tail_db"])
