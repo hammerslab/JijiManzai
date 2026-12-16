@@ -40,7 +40,7 @@ proto/render.py      台本 1 本を決まった形の動画に（口パク・�
 art/gen_chars.py     舞台とキャラの絵（SVG）→ PNG と動画用の部品（袖の幕は前に重ねる部品も）
 assets/fonts         題名の字（Zen Maru Gothic・OFL。BlackFairyTales と同じ）
 KEYWORDS.md          題材に使えるキーワードの一覧
-tools/               KEYWORDS.md の表を直す道具（set_date・set_short・tick・number_keywords）、ショートの説明文の下書き（mk_short）、説明文を読む（yt）、まとめて書き出す（render_batch）
+tools/               KEYWORDS.md の表を直す道具（set_date・set_short・tick・number_keywords）、ショートの説明文の下書き（mk_short）、説明文を読む（yt）、まとめて書き出す（render_batch。時刻を決めて書き出すときは render_scheduled.ps1 をタスクスケジューラに 1 回だけ登録する。ほかのリポジトリの Godot の書き出しが終わるまで待ち、終わったらタスクを自分で消す）
 docs/scheduled/      予定のタスクの中身の写し（PC を移ったら作り直す）
 build/               出力（git の外。ただし各回の説明文 build/<番号>_<名前>/youtube.txt・youtube_short.txt だけは git に入れる）
 ```
